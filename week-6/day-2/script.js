@@ -35,9 +35,9 @@ async function askRick() {
         "Content-Type": "application/json",
         "x-goog-api-key": GEMINI_KEY
       },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: `${character} Say hello in one line.` }] }]
-      })
+     body: JSON.stringify({
+        contents: [{ parts: [{ text: `${character}${questionBox.value}` }] }]
+    })
     });
     // YOUR TURN: send the user's question instead.
     // Inside the backticks, change:  Say hello in one line.  →  ${questionBox.value}
@@ -54,8 +54,7 @@ async function askRick() {
 
     // ---------- Step 3: dig out the text ----------
     // EXAMPLE: shows the whole response as text. Hard to read!
-    answer.textContent = JSON.stringify(data);
-
+    answer.textContent = data.candidates[0].content.parts[0].text;
     // YOUR TURN: show ONLY the AI's answer. You found the path in your API tool last week:
     //   data.candidates[0].content.parts[0].text
     // Change the example line above to use it.
