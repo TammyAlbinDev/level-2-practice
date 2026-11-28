@@ -1,26 +1,21 @@
-# Week 6 Day 2 — Auth notes
-
-Write 1–2 sentences for each, in your own words. **No keys in this file**: it gets pushed.
+# Week 6 Day 2 — Auth Notes
 
 ## API key
 
-What is it for?
-
+An API key is a secret code that identifies my account or project when I make a request to an API. I need to keep it private so other people cannot use it.
 
 ## OAuth
 
-What is it for? (Think: "Sign in with Google" on another website.)
-
+OAuth allows one website or application to access another service with my permission without sharing my password. An example is signing in with Google.
 
 ## JWT
 
-What is it for? (Think: the wristband you get after showing your ID at the door.)
-
+A JWT is a signed token that can be given to me after I log in. It helps the server verify who I am and what I am allowed to access.
 
 ## Where did my key live today?
 
-Which file, and why doesn't it get pushed?
-
+My API key was stored in the config.js file on my computer. It does not get pushed to GitHub because config.js is listed in the .gitignore file.
 
 ## Could I put this page on GitHub Pages? Why not?
 
+No, because someone could open the browser's developer tools and see my API key in the request headers. I would need a server-side proxy to keep my API key private.
