@@ -87,6 +87,16 @@ function makeCard(item) {
   const card = document.createElement("div");
   card.className = "bg-white rounded-xl shadow p-4";
 
+  // Part 3: Add a picture if the actor has one
+
+  if (item.person.image) {
+    const picture = document.createElement("img");
+    picture.src = item.person.image.medium;
+    picture.alt = name;
+    picture.className = "h-64 mx-auto rounded-lg mb-3";
+    card.appendChild(picture);
+  }
+
   const title = document.createElement("h2");
   title.className = "text-lg font-semibold";
   title.textContent = name;
