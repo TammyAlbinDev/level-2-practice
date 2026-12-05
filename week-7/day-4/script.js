@@ -87,6 +87,12 @@ function makeCard(item) {
   const card = document.createElement("div");
   card.className = "bg-white rounded-xl shadow p-4";
 
+  // Part 5: Gold ring if the actor is already on my list
+
+  if (myList.includes(name)) {
+    card.classList.add("ring-2", "ring-amber-400");
+  }
+
   // Part 3: Add a picture if the actor has one
 
   if (item.person.image) {
@@ -111,6 +117,9 @@ function makeCard(item) {
 
   addButton.addEventListener("click", function () {
     addToList(name);
+
+    // Part 5: Show the gold ring immediately
+    card.classList.add("ring-2", "ring-amber-400");
   });
 
   card.appendChild(title);
@@ -147,7 +156,6 @@ function showList() {
 
   myList.forEach(function (name) {
     const row = document.createElement("li");
-    row.className = "list-group-item";
     row.textContent = `★ ${name}`;
     myListBox.appendChild(row);
   });
@@ -174,4 +182,9 @@ clearButton.addEventListener("click", function () {
   myList = [];
   localStorage.removeItem("myList");
   showList();
+
+  // Remove gold rings when the list is cleared
+  results.querySelectorAll(".ring-2").forEach(function (card) {
+    card.classList.remove("ring-2", "ring-amber-400");
+  });
 });
