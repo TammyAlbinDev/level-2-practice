@@ -188,3 +188,68 @@ clearButton.addEventListener("click", function () {
     card.classList.remove("ring-2", "ring-amber-400");
   });
 });
+
+
+// Part 6: My notes form
+
+const noteName = document.getElementById("note-name");
+const noteStars = document.getElementById("note-stars");
+const noteText = document.getElementById("note-text");
+const noteSaveButton = document.getElementById("note-save");
+const notesBox = document.getElementById("notes");
+
+let notes = [];
+
+// Save a new note
+
+function saveNote() {
+  const note = {
+    name: noteName.value,
+    stars: Number(noteStars.value),
+    text: noteText.value
+  };
+
+  notes.unshift(note);
+  localStorage.setItem("notes", JSON.stringify(notes));
+  showNotes();
+}
+
+noteSaveButton.addEventListener("click", saveNote);
+
+// Display saved notes as cards
+
+function showNotes() {
+  notesBox.textContent = "";
+
+  notes.forEach(function (note) {
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-xl shadow p-4";
+
+    const title = document.createElement("h3");
+    title.className = "font-semibold";
+    title.textContent = note.name;
+
+    const stars = document.createElement("p");
+    stars.className = "text-amber-500";
+    stars.textContent = "★".repeat(note.stars);
+
+    const text = document.createElement("p");
+    text.className = "text-sm text-slate-500";
+    text.textContent = note.text;
+
+    card.appendChild(title);
+    card.appendChild(stars);
+    card.appendChild(text);
+    notesBox.appendChild(card);
+  });
+}
+
+// Load saved notes when the page opens
+
+const savedNotes = localStorage.getItem("notes");
+
+if (savedNotes) {
+  notes = JSON.parse(savedNotes);
+}
+
+showNotes();
